@@ -1,0 +1,114 @@
+[
+  {
+    "dataset": "ETTh1",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps",
+    "lr": 0.0005
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps",
+    "lr": 0.0005
+  }
+]

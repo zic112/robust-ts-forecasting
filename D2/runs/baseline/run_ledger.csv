@@ -1,0 +1,9 @@
+dataset,model,training,evaluation,epochs,parameters,best_validation_mse,fit_seconds,evaluation_seconds,checkpoint,metrics
+ETTh1,Informer,complete,complete,12,52615,0.6280212462904619,260.1155762085691,6.047085457947105,ETTh1/Informer/best.pt,ETTh1/Informer/metrics.csv
+ETTh1,Autoformer,complete,complete,11,53642,0.4010464184105715,249.1640052907169,9.216540874913335,ETTh1/Autoformer/best.pt,ETTh1/Autoformer/metrics.csv
+ETTh1,iTransformer,complete,complete,14,53584,0.35700625898366306,84.21798591548577,1.7391412081196904,ETTh1/iTransformer/best.pt,ETTh1/iTransformer/metrics.csv
+ETTh1,GAT,complete,complete,12,54560,0.35639935492831754,64.84114721044898,1.851101249922067,ETTh1/GAT/best.pt,ETTh1/GAT/metrics.csv
+ETTh2,Informer,complete,complete,11,52615,0.3164637948580604,240.9873917088844,6.250747040845454,ETTh2/Informer/best.pt,ETTh2/Informer/metrics.csv
+ETTh2,Autoformer,complete,complete,16,53642,0.3047986264853554,445.74085245793685,9.182298250030726,ETTh2/Autoformer/best.pt,ETTh2/Autoformer/metrics.csv
+ETTh2,iTransformer,complete,complete,11,53584,0.2686190335030224,69.29398595681414,1.6760923340916634,ETTh2/iTransformer/best.pt,ETTh2/iTransformer/metrics.csv
+ETTh2,GAT,complete,complete,11,54560,0.2661167599141279,61.13799233129248,1.8647410422563553,ETTh2/GAT/best.pt,ETTh2/GAT/metrics.csv

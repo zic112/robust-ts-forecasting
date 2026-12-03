@@ -1,0 +1,16 @@
+[
+  {
+    "dataset": "ETTh1",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "cpu",
+    "lr": 0.0001
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "cpu",
+    "lr": 0.0005
+  }
+]

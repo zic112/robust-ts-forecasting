@@ -1,0 +1,3 @@
+lr,pilot_epochs,best_epoch,best_validation_mse,fit_seconds,checkpoint,selected
+0.0001,5,4,0.36212703936240254,30.108296499587595,lr_trials/0.0001/latest.pt,False
+0.0005,5,3,0.35700625898366306,30.585107792168856,lr_trials/0.0005/latest.pt,True

@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "ETTh1",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh1",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Autoformer",
+    "parameters": 53642,
+    "device": "mps"
+  },
+  {
+    "dataset": "ETTh2",
+    "model": "Informer",
+    "parameters": 52615,
+    "device": "mps"
+  }
+]

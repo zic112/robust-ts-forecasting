@@ -1,0 +1,7 @@
+{
+  "parameters": 53584,
+  "best_validation_mse": 0.5035651922225952,
+  "best_epoch": 1,
+  "recorded_epochs": 2,
+  "fit_seconds": 0.019811708014458418
+}

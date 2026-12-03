@@ -1,0 +1,62 @@
+{
+  "dataset": "ETTh2",
+  "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "channels": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "mean": [
+    40.86527651427488,
+    12.02879669097845,
+    46.07975586301013,
+    10.619258217254089,
+    0.006858112572072523,
+    -2.160981035237106,
+    29.17795685183441
+  ],
+  "scale": [
+    9.958818873399904,
+    4.333646299960965,
+    15.632523278024994,
+    2.8794960251244497,
+    5.215343662208,
+    7.722835547404511,
+    11.976550027384334
+  ],
+  "split_ranges": {
+    "train": {
+      "start": 0,
+      "end_exclusive": 10452,
+      "first": "2016-07-01 00:00:00",
+      "last": "2017-09-09 11:00:00"
+    },
+    "validation": {
+      "start": 10452,
+      "end_exclusive": 13936,
+      "first": "2017-09-09 12:00:00",
+      "last": "2018-02-01 15:00:00"
+    },
+    "test": {
+      "start": 13936,
+      "end_exclusive": 17420,
+      "first": "2018-02-01 16:00:00",
+      "last": "2018-06-26 19:00:00"
+    }
+  },
+  "sensor_panel": [
+    "MULL",
+    "LUFL",
+    "OT"
+  ],
+  "source": {
+    "path": "../data/ETTh2.csv",
+    "source": "https://raw.githubusercontent.com/zhouhaoyi/ETDataset/1d16c8f4f943005d613b5bc962e9eeb06058cf07/ETT-small/ETTh2.csv",
+    "revision": "1d16c8f4f943005d613b5bc962e9eeb06058cf07",
+    "sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b"
+  }
+}

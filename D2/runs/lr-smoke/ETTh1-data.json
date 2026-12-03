@@ -1,0 +1,62 @@
+{
+  "dataset": "ETTh1",
+  "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "channels": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT"
+  ],
+  "mean": [
+    7.807025544026027,
+    1.9638457706364187,
+    4.854088594068457,
+    0.7027733450419731,
+    2.9906340412969477,
+    0.7704704349555455,
+    17.292530528345626
+  ],
+  "scale": [
+    6.134696838428412,
+    2.145672687913472,
+    5.9087941651265785,
+    1.97038286055637,
+    1.250355943578339,
+    0.6678253172641558,
+    8.514071779665787
+  ],
+  "split_ranges": {
+    "train": {
+      "start": 0,
+      "end_exclusive": 10452,
+      "first": "2016-07-01 00:00:00",
+      "last": "2017-09-09 11:00:00"
+    },
+    "validation": {
+      "start": 10452,
+      "end_exclusive": 13936,
+      "first": "2017-09-09 12:00:00",
+      "last": "2018-02-01 15:00:00"
+    },
+    "test": {
+      "start": 13936,
+      "end_exclusive": 17420,
+      "first": "2018-02-01 16:00:00",
+      "last": "2018-06-26 19:00:00"
+    }
+  },
+  "sensor_panel": [
+    "HUFL",
+    "LUFL",
+    "OT"
+  ],
+  "source": {
+    "path": "../data/ETTh1.csv",
+    "source": "https://github.com/zhouhaoyi/ETDataset/blob/main/ETT-small/ETTh1.csv",
+    "provenance": "Existing local file previously verified against the benchmark content checksum.",
+    "sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066"
+  }
+}
