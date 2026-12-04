@@ -92,6 +92,41 @@ SensorFault-Bench/.venv/bin/python -u D2/tune.py run --device mps
 
 The tuned run defaults to `D2/runs/lr-tuned/`. The `lr_selection.csv` file records both trials per pair. Repeating the command resumes the same run. The smoke stage uses its own run directory and a one-epoch pilot, then carries the winner to two epochs with a reduced data budget.
 
+## Electricity and METR-LA extension
+
+| Dataset | Source series | Forecast task | Drift/outage panel |
+| --- | --- | --- | --- |
+| Electricity | 26,304 hourly rows from 321 clients | 96 hours of history → 96 hours of load | 138 clients |
+| METR-LA | 34,272 five-minute rows from 207 sensors | 8 hours of history → 8 hours of traffic speeds | 89 sensors |
+
+Use all channels and follow the original chronological 60/20/20 split, training window budget, batch size, fixed Adam learning rate, and checkpoint selection. The drift and outage panels preserve the original fraction of affected channels (3/7, rounded). The outage sweep withholds 6, 12, 24, or 48 samples, equivalent to 30 minutes, 1 hour, 2 hours, or 4 hours for METR-LA. The regime test retains the original 96-step horizon, event locations, and origin offsets in samples. Report plots convert outage duration and event offsets to hours.
+
+METR-LA zero and non-finite readings are treated as missing. Fit means and scales on observed training readings only. Fill missing inputs with the last reading within the same split, using the fitted mean before the first observation. Inject synthetic perturbations into the filled trajectories and exclude naturally missing targets from clean and shifted scores and from MSE training. The METR-LA graph baseline uses the same fully connected graph rule as on ETTh. These are D2 comparisons using its split and 96-step task. [Monash electricity release](https://zenodo.org/records/4656140) · [DCRNN release](https://github.com/liyaguang/DCRNN) · [METR-LA CSV mirror](https://zenodo.org/records/5146275)
+
+| Model | Electricity parameters | METR-LA parameters |
+| --- | ---: | ---: |
+| Informer | 54,245 | 54,075 |
+| Autoformer | 53,934 | 54,150 |
+| iTransformer | 53,584 | 53,584 |
+| GAT | 54,560 | 54,560 |
+
+Widths for Informer and Autoformer are fixed before training to keep the four models within 1.9% in trainable parameter count. Attention across all channels still costs more compute for GAT and iTransformer. Both raw files are in the project `data/` folder. For another checkout, download the exact files from [the data manifest](data_sources.json) or use the commands below.
+
+```bash
+curl -fLsS 'https://zenodo.org/records/4656140/files/electricity_hourly_dataset.zip?download=1' -o data/electricity_hourly_dataset.zip
+curl -fLsS 'https://zenodo.org/records/5146275/files/METR-LA.csv?download=1' -o data/METR-LA.csv
+```
+
+From the project root, run the device checks and then train and evaluate sequentially.
+
+```bash
+SensorFault-Bench/.venv/bin/python -u D2/run.py preflight --device mps --dataset Electricity --dataset METR-LA
+SensorFault-Bench/.venv/bin/python -u D2/run.py smoke --device mps --dataset Electricity --dataset METR-LA
+SensorFault-Bench/.venv/bin/python -u D2/run.py run --device mps --dataset Electricity --dataset METR-LA
+```
+
+The full run writes to `D2/runs/baseline-extended/`. Repeat the command to resume an interrupted run. The first full epoch logs actual training and validation time for each model.
+
 ## 6. Interface for the next phase
 
 Keep scenario generation independent of model training and save evaluation metadata separately from the input exposed to a model. The next phase can compare an adaptive normalizer, an uncertainty-aware masking method, and their combination against these baselines using the same origins and seeds. Define what the method sees at forecast time and how uncertainty will be measured before opening that phase's test results. The benchmark paper and APT are references for method design and evaluation. [APT](../APT.pdf) · [SensorFault-Bench](../Reference_Papers/Benchmark_sensorfault.pdf)

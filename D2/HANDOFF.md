@@ -1,14 +1,24 @@
 # AI651 D2 handoff
 
 **Last updated** 2026-12-04  
-**State** Full fresh D2 baseline training and evaluation are complete for all eight model–dataset pairs on MPS. The saved outputs passed the post-run audit. The full MPS learning-rate rerun is also complete and verified for all eight pairs.
+**State** Full MPS fixed-rate baselines are complete and verified for all 16 model–dataset pairs across ETTh1, ETTh2, Electricity, and METR-LA. The separate ETTh1 and ETTh2 learning-rate reruns are also complete.
 
 Start with [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) for the course scope and [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for data contracts, experiment definitions, Mac execution order, and mid-report evidence.
 
 ## Mid-project report
 
-- Prepared [report.md](report.md) on 2026-12-04 with the eight clean and maximum-severity baseline comparisons, the separate learning-rate study, and the planned architecture and robustness ablations. Checked the table against the [baseline exports](runs/baseline), pooling regime results across 141 transition windows per model and dataset. A single-spaced A4 proof with 12-point body text occupied four pages.
-- Next, use the report for submission and continue with the planned validation ablations against the frozen baselines.
+- Finalized [report.md](report.md) on 2026-12-04 with all 16 fixed-rate baseline comparisons, the separate ETTh learning-rate study, and planned architecture and robustness ablations. Verified all table cells against the ETTh and extended per-origin exports. Regime estimates pool observed target values across 141 transition windows per pair, accounting for missing METR-LA targets. The seven-section report and its 14 references fit in a five-page single-spaced A4 proof with 12-point body text and one-inch margins. [ETTh exports](runs/baseline) · [Extension exports](runs/baseline-extended)
+- Revised [Future Work](report.md#future-work) on 2026-12-04 around observation-only adaptive normalization and masking weighted by imputation uncertainty. Added a validation calibration check, binary-mask ablation, and matched evaluation criteria. The revised report still fits the same five-page layout. Next, specify the clean-error tolerance and build the validation comparisons on GAT for Electricity and METR-LA.
+
+## Electricity and METR-LA extension
+
+- Added the user-requested datasets on 2026-12-04. Both [source files](data_sources.json) were downloaded and hash-verified. The extended fixed-rate baseline forecasts all 321 hourly Electricity clients and all 207 five-minute METR-LA sensors. Informer and Autoformer widths are capacity-matched for each dataset. METR-LA has 8.11% missing readings, and training and scoring exclude missing targets. [Protocol and commands](IMPLEMENTATION_PLAN.md#electricity-and-metr-la-extension)
+- Completed the one-epoch CPU smoke run for all eight pairs. Verified all 26 conditions per pair, equal traces across backbones, MAE and RMSE reconstructed from per-origin sums, and exact observed-target counts. The full test-origin lists contain 1,268 Electricity origins and 1,666 METR-LA origins for clean, drift, and outage. All original ETTh baseline cache contracts and checkpoint weights passed compatibility checks. [CPU smoke preflights](runs/smoke-extended-cpu/checks.json) · [Run ledger](runs/smoke-extended-cpu/run_ledger.csv)
+- Verified the user's local MPS preflight and one-epoch smoke outputs on 2026-12-04. All eight checkpoint and source contracts passed. Recomputed clean and shifted MAE/RMSE from per-origin errors for all 26 conditions per pair, checked matching scenario traces and observed-target counts, and confirmed all four plots were exported. [MPS preflight](runs/preflight-extended/checks.json) · [MPS smoke ledger](runs/smoke-extended/run_ledger.csv)
+- Verified the full MPS run on 2026-12-04. All eight pairs used the minimum-validation-MSE checkpoint and stopped after 15–82 epochs under patience 10. Recorded fit and evaluation totaled 140.78 minutes. Checked source and checkpoint hashes, matched scenario traces, all 26 conditions and their strata, exact forecast origins, observed-target counts, and MAE/RMSE recomputed from per-origin sums. [Run ledger](runs/baseline-extended/run_ledger.csv) · [Clean results](runs/baseline-extended/clean_baselines.csv)
+- Electricity GAT led on clean inputs, maximum drift, and the maximum-severity regime transition. Its clean MAE/RMSE was 0.2517/0.4044. Informer had the lowest RMSE (0.5817) at a 48-hour outage, and iTransformer had the lowest MAE (0.3864). [Electricity severity](runs/baseline-extended/Electricity-severity.png)
+- METR-LA Informer led on clean inputs, maximum drift, and the four-hour outage. Its clean MAE/RMSE was 0.5818/0.9642. GAT had the lowest maximum-severity transition MAE/RMSE (0.5489/0.8271). Against the same 141 clean transition origins, GAT RMSE increased by 0.0318 and Informer RMSE fell by 0.0178. The synthetic recurrence changes and smooths the targets. [METR-LA severity](runs/baseline-extended/METR-LA-severity.png) · [Event response](runs/baseline-extended/regime_response.csv)
+- Next, use these frozen checkpoints, scenario definitions, and origin lists when comparing adaptive normalization and uncertainty-aware masking. Select interventions on validation before testing.
 
 ## D2 implementation and checks
 

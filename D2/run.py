@@ -185,7 +185,7 @@ def batch_loss(model, x, y, mask):
         result = model._shared_step(x, y)
         return result["pred"], result["loss"], y.numel()
     count = int(mask.sum())
-    pred = model(x)
+    pred = model._shared_step(x, None)["pred"]
     observed = torch.from_numpy(mask).to(y.device)
     square = (pred - y).square()
     return pred, torch.where(observed, square, 0).sum() / max(count, 1), count

@@ -1,0 +1,50 @@
+[
+  {
+    "dataset": "Electricity",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "cpu"
+  },
+  {
+    "dataset": "Electricity",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "cpu"
+  },
+  {
+    "dataset": "Electricity",
+    "model": "Autoformer",
+    "parameters": 53934,
+    "device": "cpu"
+  },
+  {
+    "dataset": "Electricity",
+    "model": "Informer",
+    "parameters": 54245,
+    "device": "cpu"
+  },
+  {
+    "dataset": "METR-LA",
+    "model": "iTransformer",
+    "parameters": 53584,
+    "device": "cpu"
+  },
+  {
+    "dataset": "METR-LA",
+    "model": "GAT",
+    "parameters": 54560,
+    "device": "cpu"
+  },
+  {
+    "dataset": "METR-LA",
+    "model": "Autoformer",
+    "parameters": 54150,
+    "device": "cpu"
+  },
+  {
+    "dataset": "METR-LA",
+    "model": "Informer",
+    "parameters": 54075,
+    "device": "cpu"
+  }
+]

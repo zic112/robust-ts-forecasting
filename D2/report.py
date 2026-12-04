@@ -38,10 +38,12 @@ def report(root):
     curves = defaultdict(list)
     regime_severity, recovery = defaultdict(list), defaultdict(list)
     manifests = {name: root / f"{name}-data.json" for name in DATASETS}
-    extended = [name for name in DATASETS if name not in ETT_DATASETS]
+    extended = tuple(name for name in DATASETS if name not in ETT_DATASETS)
     has_extended = any(manifests[name].is_file() for name in extended)
     has_ett = any(manifests[name].is_file() for name in ETT_DATASETS)
-    datasets = (*(ETT_DATASETS if has_ett or not has_extended else ()), *(extended if has_extended else ()))
+    datasets = ETT_DATASETS if has_ett or not has_extended else ()
+    if has_extended:
+        datasets += extended
     for dataset in datasets:
         for name in ARCHITECTURES:
             folder = root / dataset / name
@@ -97,7 +99,8 @@ def report(root):
         if not available:
             continue
         fig, axes = plt.subplots(2, 3, figsize=(12, 6), layout="constrained")
-        minutes = json.loads(manifests[dataset].read_text()).get("step_minutes", 60) if manifests[dataset].is_file() else 60
+        manifest = manifests[dataset]
+        minutes = json.loads(manifest.read_text()).get("step_minutes", 60) if manifest.is_file() else 60
         for column, (scenario, label) in enumerate((
             ("drift", "Gradual drift severity"), ("regime", "Regime change severity"),
             ("outage", "Outage duration (hours)"),

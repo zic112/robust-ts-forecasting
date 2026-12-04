@@ -1,0 +1,9 @@
+dataset,model,training,evaluation,epochs,parameters,best_validation_mse,fit_seconds,evaluation_seconds,checkpoint,metrics
+Electricity,Informer,complete,complete,1,54245,1.0054298639297485,0.07653837511315942,1.6148667088709772,Electricity/Informer/best.pt,Electricity/Informer/metrics.csv
+Electricity,Autoformer,complete,complete,1,53934,1.0431194305419922,0.2059467090293765,1.5294099170714617,Electricity/Autoformer/best.pt,Electricity/Autoformer/metrics.csv
+Electricity,iTransformer,complete,complete,1,53584,0.9514738321304321,0.2919618752785027,3.57987079070881,Electricity/iTransformer/best.pt,Electricity/iTransformer/metrics.csv
+Electricity,GAT,complete,complete,1,54560,0.9111725091934204,0.16093841707333922,1.9497133339755237,Electricity/GAT/best.pt,Electricity/GAT/metrics.csv
+METR-LA,Informer,complete,complete,1,54075,2.093508720397949,0.06979829212650657,1.4278776668943465,METR-LA/Informer/best.pt,METR-LA/Informer/metrics.csv
+METR-LA,Autoformer,complete,complete,1,54150,2.091949462890625,0.05684062512591481,1.2846144172362983,METR-LA/Autoformer/best.pt,METR-LA/Autoformer/metrics.csv
+METR-LA,iTransformer,complete,complete,1,53584,2.026933431625366,0.1629673750139773,2.375606541056186,METR-LA/iTransformer/best.pt,METR-LA/iTransformer/metrics.csv
+METR-LA,GAT,complete,complete,1,54560,2.023116111755371,0.07820420805364847,1.2084800000302494,METR-LA/GAT/best.pt,METR-LA/GAT/metrics.csv
