@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+Electricity,GAT,baseline,0.38200558988067795,0.0,1.0,True,False
+Electricity,GAT,adaptive,0.4776716353687687,0.25043100944667507,1.1051768937158577,False,False
+Electricity,GAT,binary_mask,0.38200558988067795,0.0,0.9659154992585846,True,True
+Electricity,GAT,uncertainty,0.38200558988067795,0.0,0.9725721855954174,True,False
+Electricity,GAT,combined,0.4776716353687687,0.25043100944667507,1.0845047496101634,False,False

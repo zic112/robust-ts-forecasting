@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+Electricity,Informer,baseline,0.4170441106148964,0.0,1.0,True,False
+Electricity,Informer,adaptive,0.4800267118660211,0.15102143789601108,1.1148006396535364,False,False
+Electricity,Informer,binary_mask,0.4170441106148964,0.0,0.9883436344199886,True,True
+Electricity,Informer,uncertainty,0.4170441106148964,0.0,0.9910343645641723,True,False
+Electricity,Informer,combined,0.4800267118660211,0.15102143789601108,1.0849802333896748,False,False

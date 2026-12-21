@@ -55,7 +55,15 @@ We report MAE and RMSE on training-standardized targets. Clean, drift, and outag
 
 On ETTh1, GAT had the lowest clean RMSE, and Autoformer had the lowest outage RMSE. On ETTh2, maximum regime severity raised matched transition RMSE for all four models by 0.112–0.183. [ETTh1 and ETTh2 baseline exports](runs/baseline)
 
-Electricity GAT led on clean inputs, drift, and the regime transition. At the longest outage, iTransformer had the lowest MAE and Informer had the lowest RMSE. On METR-LA, Informer led on clean inputs, drift, and outage, while GAT had the lowest transition errors. GAT's transition RMSE rose by 0.032 against its matched clean score. Informer's fell by 0.018. The synthetic recurrence smooths the target trajectory, which can change forecast difficulty. [Electricity and METR-LA baseline exports](runs/baseline-extended)
+Electricity GAT led on clean inputs, drift, and the regime transition. At the longest outage, iTransformer had the lowest MAE and Informer had the lowest RMSE. On METR-LA, Informer led on clean inputs, drift, and outage, while GAT had the lowest transition errors. [Electricity and METR-LA baseline exports](runs/baseline-extended)
+
+![Line charts of the change in RMSE with outage duration for the four models on Electricity and METR-LA.](report_figures/outage.png)
+
+**Figure 1. Outage sensitivity on Electricity and METR-LA.** Each line shows the increase in standardized RMSE relative to clean inputs. On Electricity, GAT and iTransformer already show substantial degradation at a six-hour outage.
+
+![Line charts of the change in RMSE by forecast origin relative to a regime change, pooled across three events on each dataset.](report_figures/regime.png)
+
+**Figure 2. Forecast error around a maximum-severity regime change.** At each offset, RMSE pools scored targets across three events before subtracting matched clean RMSE. Errors can rise before time zero because the forecast horizon already overlaps the new regime. Negative RMSE changes indicate lower error on the smoothed synthetic targets.
 
 In a separate study on ETTh1 and ETTh2, we ran equal five-epoch pilots at 0.0001 and 0.0005 and continued each pair's validation winner. Tuning improved both clean test metrics in two pairs, worsened both in four, and yielded identical results in two. The largest gain was ETTh2 Autoformer, whose RMSE fell from 0.543 to 0.507. The original fixed-rate runs remain the primary reference for the robustness experiments. [Learning-rate selections](runs/lr-tuned/lr_selection.csv) · [Tuned clean results](runs/lr-tuned/clean_baselines.csv)
 

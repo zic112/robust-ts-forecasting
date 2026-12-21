@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+ETTh2,Informer,baseline,0.6319144543916343,0.0,1.0,True,True
+ETTh2,Informer,adaptive,0.7610060710215418,0.2042865386806012,1.3338602447784875,False,False
+ETTh2,Informer,binary_mask,0.6319144543916343,0.0,1.001081397540937,True,False
+ETTh2,Informer,uncertainty,0.6319144543916343,0.0,1.0007107825651689,True,False
+ETTh2,Informer,combined,0.7610060710215418,0.2042865386806012,1.3331937477958318,False,False

@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+METR-LA,iTransformer,baseline,0.8938468957726086,0.0,1.0,True,False
+METR-LA,iTransformer,adaptive,1.3637200193580337,0.5256751752539051,1.3591995348984645,False,False
+METR-LA,iTransformer,binary_mask,0.8955296466391878,0.0018825940712416944,1.0045385513354654,True,False
+METR-LA,iTransformer,uncertainty,0.892539525000784,-0.0014626339007358657,0.9986060191950764,True,True
+METR-LA,iTransformer,combined,1.0461787163434166,0.17042272148759663,1.1394054082145904,False,False

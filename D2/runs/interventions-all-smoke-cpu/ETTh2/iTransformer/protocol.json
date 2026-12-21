@@ -1,0 +1,23 @@
+{
+  "dataset": "ETTh2",
+  "model": "iTransformer",
+  "checkpoint_sha256": "c3f9601a1b568c2599d3f0426b897dddad195feefcdcb4c49f95bcf0b0237066",
+  "data_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "device": "cpu",
+  "torch": "2.6.0",
+  "smoke": true,
+  "variants": [
+    "baseline",
+    "adaptive",
+    "binary_mask",
+    "uncertainty",
+    "combined"
+  ],
+  "recent": 48,
+  "prior_count": 12,
+  "clean_tolerance": 0.02,
+  "sources": {
+    "interventions.py": "7c0126576d15f9a14bf0b3af62bc3107d7c2c88fad2d223a5c409ed534bdbcf6",
+    "run_interventions.py": "61f36fd89c2577dd79a7b05551ea51faec3583d1c479e37b5ab0f74e56bf4359"
+  }
+}

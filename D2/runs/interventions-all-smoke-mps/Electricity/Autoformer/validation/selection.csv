@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+Electricity,Autoformer,baseline,0.42909348967664623,0.0,1.0,True,False
+Electricity,Autoformer,adaptive,0.4601816801503478,0.07245085563318354,1.058190414658335,False,False
+Electricity,Autoformer,binary_mask,0.42909348967664623,0.0,0.9883226257669798,True,False
+Electricity,Autoformer,uncertainty,0.42909348967664623,0.0,0.9876909008106695,True,True
+Electricity,Autoformer,combined,0.4601816801503478,0.07245085563318354,1.042412747207174,False,False

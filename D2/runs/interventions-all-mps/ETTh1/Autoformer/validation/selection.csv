@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+ETTh1,Autoformer,baseline,0.6366167638126694,0.0,1.0,True,False
+ETTh1,Autoformer,adaptive,0.6287291499432242,-0.012389893445794109,0.9839184000052841,True,False
+ETTh1,Autoformer,binary_mask,0.6366167638126694,0.0,0.9953451440776094,True,False
+ETTh1,Autoformer,uncertainty,0.6366167638126694,0.0,0.9967815065808384,True,False
+ETTh1,Autoformer,combined,0.6287291499432242,-0.012389893445794109,0.9789899630063172,True,True

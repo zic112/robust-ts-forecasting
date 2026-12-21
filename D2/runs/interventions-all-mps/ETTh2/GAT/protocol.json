@@ -1,0 +1,23 @@
+{
+  "dataset": "ETTh2",
+  "model": "GAT",
+  "checkpoint_sha256": "8c8aff8941d2ff55f529a7494c061d63db76aadf0f5280653ab80009cb0dced1",
+  "data_sha256": "a3dc2c597b9218c7ce1cd55eb77b283fd459a1d09d753063f944967dd6b9218b",
+  "device": "mps",
+  "torch": "2.6.0",
+  "smoke": false,
+  "variants": [
+    "baseline",
+    "adaptive",
+    "binary_mask",
+    "uncertainty",
+    "combined"
+  ],
+  "recent": 48,
+  "prior_count": 12,
+  "clean_tolerance": 0.02,
+  "sources": {
+    "interventions.py": "7c0126576d15f9a14bf0b3af62bc3107d7c2c88fad2d223a5c409ed534bdbcf6",
+    "run_interventions.py": "61f36fd89c2577dd79a7b05551ea51faec3583d1c479e37b5ab0f74e56bf4359"
+  }
+}

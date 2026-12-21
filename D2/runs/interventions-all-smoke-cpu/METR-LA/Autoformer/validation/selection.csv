@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+METR-LA,Autoformer,baseline,0.9718020299409331,0.0,1.0,True,True
+METR-LA,Autoformer,adaptive,1.026724964761448,0.05651658787320413,1.0451385594518248,False,False
+METR-LA,Autoformer,binary_mask,0.9906822964551536,0.019428099481710426,1.0125833841889254,True,False
+METR-LA,Autoformer,uncertainty,0.981918414150508,0.010409922903937163,1.0081318086701767,True,False
+METR-LA,Autoformer,combined,1.0336924636642668,0.06368625688824237,1.046574694918182,False,False

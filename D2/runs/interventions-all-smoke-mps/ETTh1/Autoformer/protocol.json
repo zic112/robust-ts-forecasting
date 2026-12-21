@@ -1,0 +1,23 @@
+{
+  "dataset": "ETTh1",
+  "model": "Autoformer",
+  "checkpoint_sha256": "51977b329b89e173da0336e03767a478c79832558c4c4f6ff885ab3f35bb006e",
+  "data_sha256": "f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066",
+  "device": "mps",
+  "torch": "2.6.0",
+  "smoke": true,
+  "variants": [
+    "baseline",
+    "adaptive",
+    "binary_mask",
+    "uncertainty",
+    "combined"
+  ],
+  "recent": 48,
+  "prior_count": 12,
+  "clean_tolerance": 0.02,
+  "sources": {
+    "interventions.py": "7c0126576d15f9a14bf0b3af62bc3107d7c2c88fad2d223a5c409ed534bdbcf6",
+    "run_interventions.py": "61f36fd89c2577dd79a7b05551ea51faec3583d1c479e37b5ab0f74e56bf4359"
+  }
+}

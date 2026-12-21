@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+Electricity,iTransformer,baseline,0.383378821824306,0.0,1.0,True,False
+Electricity,iTransformer,adaptive,0.42877817709338784,0.11841904843112938,1.0516415265469823,False,False
+Electricity,iTransformer,binary_mask,0.383378821824306,0.0,0.9583962293255107,True,True
+Electricity,iTransformer,uncertainty,0.383378821824306,0.0,0.9657834970115623,True,False
+Electricity,iTransformer,combined,0.42877817709338784,0.11841904843112938,1.0192479442422449,False,False

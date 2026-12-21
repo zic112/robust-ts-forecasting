@@ -1,0 +1,6 @@
+dataset,model,variant,clean_rmse,clean_relative_change,mean_shifted_rmse_ratio,eligible,selected
+ETTh1,GAT,baseline,0.6171604871287669,0.0,1.0,True,False
+ETTh1,GAT,adaptive,0.6723327186408062,0.08939689539866458,1.0670572490063923,False,False
+ETTh1,GAT,binary_mask,0.6171604871287669,0.0,0.9858682425007707,True,True
+ETTh1,GAT,uncertainty,0.6171604871287669,0.0,0.9917754220627734,True,False
+ETTh1,GAT,combined,0.6723327186408062,0.08939689539866458,1.0660881466431935,False,False

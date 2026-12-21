@@ -1,0 +1,22 @@
+{
+  "dataset": "METR-LA",
+  "checkpoint_sha256": "e931a5fe3b5998c95dd5c73fe7d11e0ee1569834d61723917adf0f217f6ec1b4",
+  "data_sha256": "5fa498de0c90f5ff9b67e7cf9654bec031a803b320a8eb13d48021b9983bec82",
+  "device": "cpu",
+  "torch": "2.6.0",
+  "smoke": true,
+  "variants": [
+    "baseline",
+    "adaptive",
+    "binary_mask",
+    "uncertainty",
+    "combined"
+  ],
+  "recent": 48,
+  "prior_count": 12,
+  "clean_tolerance": 0.02,
+  "sources": {
+    "interventions.py": "7e937adaa4af9b17faadbe97d4d4545ae8afe9c84636fac0bfa89e8bfe310645",
+    "run_interventions.py": "419712c203feaef9135f5ea279ecf5dc3a49a0d98cd3aa2671e8ac8cf37ee603"
+  }
+}
