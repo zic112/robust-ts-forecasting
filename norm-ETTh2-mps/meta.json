@@ -1,0 +1,6 @@
+{
+  "dataset": "ETTh2",
+  "device": "mps",
+  "smoke": false,
+  "code": "bb78e829ab230d36fac39e302f2fa1b86e47901a385b1c71604cbd0c242136e9"
+}

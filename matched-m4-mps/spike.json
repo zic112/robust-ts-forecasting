@@ -1,0 +1,8 @@
+{
+  "factor_linear_baseline": 0.46625510351508853,
+  "factor_linear_adaptive": 0.45498316649645565,
+  "factor_linear_outage": 0.4706166022926569,
+  "patch_graph_baseline": 0.45223715197890996,
+  "patch_graph_adaptive": 0.43326326737552884,
+  "patch_graph_outage": 0.4543911010727286
+}

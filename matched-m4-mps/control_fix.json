@@ -1,0 +1,4 @@
+{
+  "evaluator": "127331ca2440a55ddba0dfe67d62bafb68ce0e1d5ece2a4ab44476aa11698eff",
+  "change": "Reuse clean error after exact zero-input and origin checks for pending evaluations"
+}

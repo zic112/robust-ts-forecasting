@@ -1,0 +1,8 @@
+{
+  "trend_graph_baseline": 0.47645683066695926,
+  "trend_graph_adaptive": 0.4640415675893426,
+  "trend_graph_outage": 0.47224055577516555,
+  "patch_linear_baseline": 0.45472164345681665,
+  "patch_linear_adaptive": 0.45042084544599054,
+  "patch_linear_outage": 0.4491276413679123
+}
