@@ -95,3 +95,13 @@ The manual lists December 22 for the final research report (five pages maximum),
 - Rechecked all 24 fixed-rate and learning-rate model–dataset ledger entries and their checkpoint and metric files, 32 intervention split completion markers, 16,960 compiled metric rows, and 16 validation-selected summaries. The core experimental study is complete.
 - The workspace currently contains the mid-project PDF and its Markdown source. The final research report, submission package, and presentation still need preparation. The implementation plan already contains run commands that can form the reproduction instructions.
 - [The December 13 experiment note](../exp-todo.tx) proposes an intermediate model to reconstruct missing or corrupted readings before forecasting. This is a possible extension and has no corresponding implementation or results in the current workspace.
+
+## 2026-12-21 — reviewer ablations
+
+D2/feedback.py uses D2/training_arms.py and the shared run.py/evaluate.py paths. See D2/PROJECT_CONTEXT.md for protocol. Verified 16 archived MPS contracts and per-origin controls. D2/test_training_arms.py passed. CPU smoke completed 48 fits/evaluations and D2/feedback_report.py --smoke --device cpu audited 512 comparisons in D2/runs/feedback-smoke-cpu/comparison. Pipeline evidence only. MPS unavailable in agent process. Next from project root run `caffeinate -i bash D2/feedback.sh` on Mac. This checks, runs adaptive then outage independently, resumes on rerun and produces D2/runs/feedback-full-mps/comparison/summary.md, paired.csv and curves.png. Inspect clean costs and fault gains before further changes. Full results pending.
+
+## 2026-12-22 — M4 Pro transfer
+D2-M4.zip includes all 16 controls, nine completed adaptive pairs (both ETTh sets plus Electricity/iTransformer), datasets and pinned requirements. Transfer helpers in D2/transfer. Archive integrity, all control contracts, nine adaptive contracts and paired origins checked. CPU ETTh1/GAT three-arm smoke passed from staging. Transfer launcher allows macOS version differences on Apple Silicon MPS. Run bash setup.sh then caffeinate -i bash start.sh from extracted D2-M4. Return Downloads/D2-results.zip into D2/returned-m4 and review D2/runs/feedback-full-mps/comparison there. Keep separate from local runs.
+
+## 2026-12-22 — verified reviewer results
+D2/RESULTS.md summarizes D2-M4/D2/runs/feedback-full-mps archived under D2/runs/m4-reviewed in the publication bundle. D2/audit_return.py verified 48 fits (11–120 epochs) and reproduced 512 paired comparisons. Use these results for the final report and viva. Keep the parallel local run separate. Check GitHub publication before assuming sync.

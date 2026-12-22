@@ -119,6 +119,10 @@ def contract(data, name, device, smoke):
 def compatible(saved, current):
     if saved == current:
         return True
+    previous = {"D2/run.py": "a5f136219d72ecfe8f3949df3031c31c8b5cba322f082a1a3cd70abe14cf5adc",
+                "D2/evaluate.py": "5032cbc2bc214c4cab846ec3c6e339dbd0571393948980047475e4858d3e7aff"}
+    if "arm" not in current and saved == {**current, "code": {**current["code"], **previous}}:
+        return True
     if current["data"]["dataset"] not in DATASETS:
         return False
     # The ETTh data, objective, and evaluation are unchanged. Accept the
@@ -216,23 +220,39 @@ def model_check(data, name, device):
             "device": str(device)}
 
 
-def batches(data, at, device):
+def batches(data, at, device, rng=None):
     for i in range(0, len(at), BATCH):
         batch = at[i:i + BATCH]
         x, y = windows(data.series, batch)
+        if rng is not None:
+            from training_arms import augment
+            augment(x, len(data.panel), rng)
         yield torch.from_numpy(x).to(device), torch.from_numpy(y).to(device), data.target_mask(batch)
 
 
-def epoch_loss(model, data, at, device, optimizer=None):
+def epoch_loss(model, data, at, device, optimizer=None, arm=None, epoch=None):
     update = optimizer is not None
     model.train(update)
     total = 0.0
     count = 0
     with torch.set_grad_enabled(update):
-        for x, y, mask in batches(data, at, device):
+        rng = None
+        if update and arm == "outage":
+            from training_arms import outage_rng
+            rng = outage_rng(epoch)
+        for i, (x, y, mask) in enumerate(batches(data, at, device, rng)):
             if update:
                 optimizer.zero_grad(set_to_none=True)
-            _, mse, scored = batch_loss(model, x, y, mask)
+            if arm == "adaptive":
+                from training_arms import adaptive_predict
+                pred = adaptive_predict(model, x, data, at[i*BATCH:(i+1)*BATCH])
+                scored = y.numel() if mask is None else int(mask.sum())
+                square = (pred-y).square()
+                if mask is not None:
+                    square = torch.where(torch.from_numpy(mask).to(device), square, 0)
+                mse = square.sum() / max(scored, 1)
+            else:
+                _, mse, scored = batch_loss(model, x, y, mask)
             value = mse.detach().item()
             if not np.isfinite(value):
                 raise ValueError("Training or validation encountered non-finite MSE.")
@@ -280,8 +300,8 @@ def train(data, name, device, out, configuration):
         started = perf_counter()
         torch.manual_seed(SEED + epoch + 1)
         order = np.random.default_rng([SEED, epoch]).permutation(train_at)
-        train_mse = epoch_loss(model, data, order, device, optimizer)
-        val_mse = epoch_loss(model, data, val_at, device)
+        train_mse = epoch_loss(model, data, order, device, optimizer, configuration.get("arm"), epoch)
+        val_mse = epoch_loss(model, data, val_at, device, arm=configuration.get("arm"))
         if val_mse < best_loss:
             best_loss, best_epoch = val_mse, epoch
             best_state = {key: weight.detach().cpu().clone() for key, weight in model.state_dict().items()}
@@ -318,7 +338,7 @@ def run_evaluation(data, name, device, out, configuration, smoke):
             return
         manifest.unlink()
     started = perf_counter()
-    evaluate(model, data, device, out, checkpoint_hash, BATCH, smoke=smoke)
+    evaluate(model, data, device, out, checkpoint_hash, BATCH, smoke=smoke, adaptive=configuration.get("arm") == "adaptive")
     json_file(manifest, dict(checkpoint_sha256=checkpoint_hash, seconds=perf_counter() - started))
     print(f"{data.name}/{name}: evaluation complete.", flush=True)
 

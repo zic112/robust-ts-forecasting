@@ -28,7 +28,7 @@ def write_csv(path, rows):
     temp.replace(path)
 
 
-def errors(model, series, at, device, batch_size, *, input_series=None, observed=None, target_mask=None):
+def errors(model, series, at, device, batch_size, *, input_series=None, observed=None, target_mask=None, adaptive_data=None):
     absolute = np.empty((len(at), WINDOW, series.shape[1]), dtype=np.float32)
     start = 0
     with torch.inference_mode():
@@ -38,7 +38,12 @@ def errors(model, series, at, device, batch_size, *, input_series=None, observed
                 x, _ = windows(input_series, batch)
             if observed is not None:
                 x = outage(x, observed)
-            pred = model(torch.from_numpy(x).to(device)).cpu().numpy()
+            tensor = torch.from_numpy(x).to(device)
+            if adaptive_data is None:
+                pred = model(tensor).cpu().numpy()
+            else:
+                from training_arms import adaptive_predict
+                pred = adaptive_predict(model, tensor, adaptive_data, batch, observed).cpu().numpy()
             if pred.shape != y.shape or not np.isfinite(pred).all():
                 raise ValueError(f"Expected finite predictions with shape {y.shape}; got {pred.shape}")
             err = np.abs(pred - y)
@@ -68,7 +73,7 @@ def metrics(shifted, clean, masked=False):
     }
 
 
-def evaluate(model, data, device, out, checkpoint, batch_size, *, smoke=False):
+def evaluate(model, data, device, out, checkpoint, batch_size, *, smoke=False, adaptive=False):
     model.eval()
     test = data.bounds[-1]
     base_at = origins(test, 4)
@@ -83,7 +88,7 @@ def evaluate(model, data, device, out, checkpoint, batch_size, *, smoke=False):
 
     def predict(series, at, **kwargs):
         return errors(model, series, at, device, batch_size, target_mask=data.target_mask if masked else None,
-                      **kwargs)
+                      adaptive_data=data if adaptive else None, **kwargs)
 
     clean_errors = predict(data.series, universal)
     identity = dict(dataset=data.name, model=model.model_architecture, checkpoint=checkpoint)
